@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, ScrollView, Pressable, Image, TextInput } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 import { useApp } from '@/context/AppContext';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -68,18 +69,18 @@ export default function AdminDashboard() {
   ]);
 
   const stats = [
-    { title: 'Ingresos Totales', value: '$12,450.00', icon: '💰', change: '+12.5%' },
-    { title: 'Conductores Activos', value: '42 / 50', icon: '🚗', change: '84% ocupación' },
-    { title: 'Viajes Realizados', value: '382', icon: '🗺️', change: '+8.3%' },
-    { title: 'Incidencias Activas', value: '3', icon: '⚠️', change: 'Atención req.' },
+    { title: 'Ingresos Totales', value: '$12,450.00', icon: 'cash-outline', change: '+12.5%' },
+    { title: 'Conductores Activos', value: '42 / 50', icon: 'car-outline', change: '84% ocupación' },
+    { title: 'Viajes Realizados', value: '382', icon: 'map-outline', change: '+8.3%' },
+    { title: 'Incidencias Activas', value: '3', icon: 'warning-outline', change: 'Atención req.' },
   ];
 
   return (
-    <SafeAreaView className={`flex-1 ${isDark ? 'bg-[#0B0F19]' : 'bg-slate-50'}`} edges={['top', 'left', 'right']}>
+    <SafeAreaView className={`flex-1 ${isDark ? 'bg-[#0C0E17]' : 'bg-slate-50'}`} edges={['top', 'left', 'right']}>
       
       {/* Header */}
       <View className={`px-6 py-4 flex-row justify-between items-center border-b ${
-        isDark ? 'border-slate-800 bg-[#0B0F19]' : 'border-slate-200 bg-white'
+        isDark ? 'border-slate-800 bg-[#0C0E17]' : 'border-slate-200 bg-white'
       }`}>
         <View>
           <Text className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Consola de Operaciones</Text>
@@ -89,9 +90,12 @@ export default function AdminDashboard() {
         <View className="flex-row items-center gap-3">
           <Pressable 
             onPress={() => setTheme(isDark ? 'light' : 'dark')}
-            className={`p-2 rounded-2xl ${isDark ? 'bg-slate-800' : 'bg-slate-100'}`}
+            className={`p-2.5 rounded-2xl flex-row items-center gap-1.5 ${isDark ? 'bg-slate-800' : 'bg-slate-100 border border-slate-200'}`}
           >
-            <Text className="text-sm">{isDark ? '☀️ Live' : '🌙 Dark'}</Text>
+            <Ionicons name={isDark ? 'sunny' : 'moon'} size={16} color={isDark ? '#FACC15' : '#475569'} />
+            <Text className={`text-xs font-bold ${isDark ? 'text-amber-400' : 'text-slate-700'}`}>
+              {isDark ? 'Live' : 'Dark'}
+            </Text>
           </Pressable>
           <Button
             title="Salir"
@@ -110,9 +114,11 @@ export default function AdminDashboard() {
           <View className="gap-6 pb-24">
             <View className="flex-row flex-wrap gap-4">
               {stats.map((stat, i) => (
-                <Card key={i} className={`flex-1 min-w-[45%] p-4 ${isDark ? 'bg-[#111827] border-slate-800/80' : 'bg-white border-slate-100'}`}>
-                  <Text className="text-2xl mb-2">{stat.icon}</Text>
-                  <Text className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <Card key={i} className={`flex-1 min-w-[45%] p-4 ${isDark ? 'bg-[#161F30] border-slate-800/80' : 'bg-white border-slate-200'}`}>
+                  <View className="mb-2">
+                    <Ionicons name={stat.icon as any} size={24} color="#EAB308" />
+                  </View>
+                  <Text className={`text-xs font-semibold ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                     {stat.title}
                   </Text>
                   <Text className={`text-xl font-black mt-1 ${isDark ? 'text-white' : 'text-slate-900'}`}>
@@ -189,7 +195,10 @@ export default function AdminDashboard() {
                       </View>
                     </View>
                     <View className="items-end">
-                      <Text className="text-taxi font-bold text-sm">★ {emp.rating}</Text>
+                      <View className="flex-row items-center gap-1">
+                        <Ionicons name="star" size={14} color="#EAB308" />
+                        <Text className="text-amber-500 font-bold text-sm">{emp.rating}</Text>
+                      </View>
                       <Text className="text-[10px] text-slate-400 mt-1">{emp.tripsCount} viajes completados</Text>
                     </View>
                   </View>
@@ -251,26 +260,50 @@ export default function AdminDashboard() {
 
       </ScrollView>
 
-      {/* ==================== BOTTOM TAB BAR ==================== */}
+      {/* ==================== FLOATING BOTTOM NAVIGATION BAR ==================== */}
       <View 
-        className={`flex-row justify-around border-t absolute bottom-0 left-0 right-0 ${
-          isDark ? 'bg-[#0B0F19] border-slate-800' : 'bg-white border-slate-200'
+        className={`absolute left-5 right-5 rounded-full border flex-row justify-around py-2 px-3 items-center shadow-xl ${
+          isDark 
+            ? 'bg-[#12141C]/95 border-slate-800/80 shadow-black/80' 
+            : 'bg-white/95 border-slate-200/80 shadow-slate-300/40'
         }`}
         style={{
-          paddingBottom: Math.max(insets.bottom, 12),
-          paddingTop: 12
+          bottom: Math.max(insets.bottom, 16),
+          elevation: 10,
         }}
       >
-        <Pressable onPress={() => setActiveTab('resumen')} className="items-center flex-1">
-          <Text className="text-lg">📊</Text>
-          <Text className={`text-[10px] font-bold mt-1 ${activeTab === 'resumen' ? 'text-taxi' : 'text-slate-450'}`}>
+        <Pressable 
+          onPress={() => setActiveTab('resumen')} 
+          className={`items-center flex-1 py-2 px-3 rounded-full flex-row justify-center gap-2 ${
+            activeTab === 'resumen' 
+              ? isDark ? 'bg-amber-400/15' : 'bg-amber-500/10' 
+              : 'bg-transparent'
+          }`}
+        >
+          <Ionicons 
+            name={activeTab === 'resumen' ? 'stats-chart' : 'stats-chart-outline'} 
+            size={20} 
+            color={activeTab === 'resumen' ? '#EAB308' : isDark ? '#94A3B8' : '#64748B'} 
+          />
+          <Text className={`text-xs font-bold ${activeTab === 'resumen' ? 'text-amber-500' : isDark ? 'text-slate-400' : 'text-slate-500'}`}>
             Resumen
           </Text>
         </Pressable>
 
-        <Pressable onPress={() => setActiveTab('empleados')} className="items-center flex-1">
-          <Text className="text-lg">👥</Text>
-          <Text className={`text-[10px] font-bold mt-1 ${activeTab === 'empleados' ? 'text-taxi' : 'text-slate-450'}`}>
+        <Pressable 
+          onPress={() => setActiveTab('empleados')} 
+          className={`items-center flex-1 py-2 px-3 rounded-full flex-row justify-center gap-2 ${
+            activeTab === 'empleados' 
+              ? isDark ? 'bg-amber-400/15' : 'bg-amber-500/10' 
+              : 'bg-transparent'
+          }`}
+        >
+          <Ionicons 
+            name={activeTab === 'empleados' ? 'people' : 'people-outline'} 
+            size={20} 
+            color={activeTab === 'empleados' ? '#EAB308' : isDark ? '#94A3B8' : '#64748B'} 
+          />
+          <Text className={`text-xs font-bold ${activeTab === 'empleados' ? 'text-amber-500' : isDark ? 'text-slate-400' : 'text-slate-500'}`}>
             Empleados
           </Text>
         </Pressable>

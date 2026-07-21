@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, KeyboardAvoidingView, Platform, ScrollView, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 import { useApp } from '@/context/AppContext';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -27,7 +28,7 @@ export default function LoginScreen() {
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      className={`flex-1 ${isDark ? 'bg-[#0B0F19]' : 'bg-slate-50'}`}
+      className={`flex-1 ${isDark ? 'bg-[#0C0E17]' : 'bg-slate-50'}`}
     >
       <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled">
         <SafeAreaView className="flex-grow justify-between px-6 py-8">
@@ -71,7 +72,7 @@ export default function LoginScreen() {
             </View>
 
             {/* Premium Role Selector Card resembling Image 1 cards */}
-            <View className="bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-slate-800/60 p-2 rounded-3xl flex-row justify-around gap-1">
+            <View className="bg-slate-100 dark:bg-[#161F30] border border-slate-200 dark:border-slate-800/80 p-2 rounded-3xl flex-row justify-around gap-1">
               {(['cliente', 'conductor', 'admin'] as const).map((r) => (
                 <Pressable
                   key={r}
@@ -81,7 +82,7 @@ export default function LoginScreen() {
                   }`}
                 >
                   <Text className={`text-xs font-black ${
-                    role === r ? 'text-slate-950' : isDark ? 'text-slate-400' : 'text-slate-600'
+                    role === r ? 'text-slate-950' : isDark ? 'text-slate-200' : 'text-slate-600'
                   }`}>
                     {r.toUpperCase()}
                   </Text>
@@ -90,7 +91,7 @@ export default function LoginScreen() {
             </View>
 
             {/* Card Form */}
-            <Card className={`${isDark ? 'bg-[#111827] border-slate-800/50' : 'bg-white border-slate-100'} shadow-xl p-6`}>
+            <Card className={`${isDark ? 'bg-[#161F30] border-slate-700/60' : 'bg-white border-slate-100'} shadow-xl p-6`}>
               <Text className={`text-lg font-bold mb-6 text-center ${isDark ? 'text-white' : 'text-slate-900'}`}>
                 Acceso {role === 'cliente' ? 'Cliente' : role === 'conductor' ? 'Conductor' : 'Administrador'}
               </Text>
@@ -138,20 +139,20 @@ export default function LoginScreen() {
             </Card>
           </View>
 
-          {/* Social login reference like Image 3 */}
+          {/* Social login reference */}
           <View className="items-center mt-6">
             <Text className={`text-xs font-semibold ${isDark ? 'text-slate-500' : 'text-slate-400'} uppercase tracking-widest mb-3`}>
               O conéctate con
             </Text>
             <View className="flex-row gap-4">
-              {['🍎', '🌐', '👤'].map((icon, idx) => (
+              {['logo-apple', 'globe-outline', 'person-outline'].map((iconName, idx) => (
                 <Pressable 
                   key={idx} 
                   className={`w-12 h-12 rounded-full items-center justify-center border ${
                     isDark ? 'bg-[#111827] border-slate-800' : 'bg-white border-slate-200'
                   }`}
                 >
-                  <Text className="text-lg">{icon}</Text>
+                  <Ionicons name={iconName as any} size={20} color={isDark ? '#FFF' : '#0F172A'} />
                 </Pressable>
               ))}
             </View>

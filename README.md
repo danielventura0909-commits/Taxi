@@ -1,56 +1,77 @@
-# Welcome to your Expo app 👋
+# TaxiFleet 🚖
+> **Sistema Integral de Gestión para Flotilla de Taxis**
+> Versión 1.0.0 | Desarrollado con Expo SDK 57, React Native, TypeScript y Tailwind CSS.
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+---
 
-## Get started
+## 📋 Descripción del Proyecto
 
-1. Install dependencies
+**TaxiFleet** es una plataforma móvil y web premium diseñada para optimizar y administrar la operación de una flotilla de taxis en tiempo real. La aplicación integra tres vistas de usuario altamente personalizadas y estructuradas según el rol del usuario: **Clientes**, **Conductores** y **Administradores**.
 
-   ```bash
-   npm install
-   ```
+Su diseño visual sigue una estética de Dribbble Premium en modo oscuro (*Dark Mode*) con un fondo negro puro (`#09090B`) y acentos dorados metalizados (`#F5C000`), proporcionando una experiencia de usuario moderna y limpia.
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## 🛠️ Arquitectura y Tecnologías
 
-In the output, you'll find options to open the app in a
+El sistema utiliza un ecosistema tecnológico moderno y de alto rendimiento:
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+*   **Framework Principal**: [Expo SDK 57](https://expo.dev/) (React Native) para desarrollo ágil y multiplataforma.
+*   **Enrutador**: `expo-router` con navegación basada en archivos.
+*   **Lenguaje**: [TypeScript](https://www.typescriptlang.org/) para tipado estático seguro.
+*   **Estilos**: [NativeWind v4](https://www.nativewind.dev/) (Tailwind CSS) + CSS Variables para maquetación ágil en dispositivos nativos.
+*   **Micro-animaciones**: `react-native-reanimated` para transiciones e interacciones táctiles de alta respuesta visual.
+*   **Manejo de Insets**: `react-native-safe-area-context` para posicionar elementos fuera de las barras de navegación de dispositivos iOS/Android.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## ⚙️ Características por Perfil de Usuario
 
-When you're ready, run:
+### 1. Perfil Cliente (Pasajero VIP)
+*   **Simulador de Rutas Interactivo**: Permite simular viajes ingresando dirección de origen y destino (ej. Zona 10 a Zona 12) con cálculo de tarifa estimado en tiempo real y timeline de seguimiento (Buscando ➔ Asignado ➔ En curso).
+*   **Direcciones Guardadas**: Swiping horizontal de direcciones rápidas (Casa, Trabajo, Universidad) para autocompletar destinos con un clic.
+*   **Historial Filtrado**: Separado en viajes *En Curso* (con opción de cancelación inmediata) e historial de viajes *Finalizados*.
+*   **Métodos de Pago**: Soporte y visualización de cobros vía Tarjeta (Visa) o Efectivo.
+*   **Reportes**: Botón de reporte de incidentes en vivo que envía avisos al soporte técnico.
 
+### 2. Perfil Conductor (Chofer Profesional)
+*   **Consola de Despacho**: Switch animado para cambiar a "En Servicio" y un simulador de mapa GPS interactivo.
+*   **Desglose de Caja**: Visualización detallada de ganancias cobradas a través de Tarjeta vs Efectivo.
+*   **Ajustes de Chofer**: Registro de Licencia de Conducir, auto-aceptación de viajes, radio de despacho máximo y zona preferencial.
+*   **Retiro de Fondos**: Opción de solicitar el cobro del saldo diario acumulado por transferencia bancaria o en efectivo.
+*   **Seguridad**: Botón SOS de pánico instantáneo que avisa a la central de administración.
+
+### 3. Perfil Administrador (Consola de Operaciones)
+*   **Dashboard Estadístico**: Resumen de ingresos totales, ocupación de conductores activos, viajes totales e incidencias.
+*   **Control de Empleados**: Lista detallada de choferes asignados, indicando el vehículo (placa y modelo), calificación de estrellas, estado actual, total generado por conductor y la **Comisión neta para la Plataforma (20%)**.
+*   **Gestión de Alertas**: Visualización en vivo de incidentes graves (SOS, desvíos de ruta, excesos de velocidad).
+
+---
+
+## 🚀 Guía de Instalación y Ejecución
+
+### Requisitos Previos
+*   Node.js (versión 20.16.0 o superior recomendada)
+*   Dispositivo móvil con la app **Expo Go** instalada (disponible en Play Store y App Store) o emuladores activos.
+
+### Paso 1: Clonar y Acceder al Directorio
 ```bash
-npm run reset-project
+git clone https://github.com/danielventura0909-commits/Taxi.git
+cd Taxi
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Paso 2: Instalar Dependencias
+Instala los paquetes de Node necesarios para el proyecto:
+```bash
+npm install
+```
 
-### Other setup steps
+### Paso 3: Iniciar el Servidor de Desarrollo
+Lanza el compilador Metro bundler de Expo:
+```bash
+npx expo start
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### Paso 4: Visualizar en Expo Go
+*   **Android/iOS**: Abre la aplicación de **Expo Go** en tu teléfono, escanea el código QR generado en la terminal de tu computadora y la aplicación se cargará de inmediato.
+*   **Web**: Presiona la tecla **`w`** en la terminal para abrirlo en el navegador web local.

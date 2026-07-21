@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, ScrollView, TextInput, Pressable, Image, Modal } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 import { useApp } from '@/context/AppContext';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -37,22 +38,22 @@ export default function ClienteDashboard() {
 
   // Saved / Favorite Addresses
   const savedAddresses = [
-    { label: '🏠 Casa', address: 'Zona 14, Avenida Las Américas' },
-    { label: '💼 Trabajo', address: 'Zona 10, Edificio Pradera' },
-    { label: '🎓 Universidad', address: 'Zona 12, Ciudad Universitaria' },
+    { label: 'Casa', address: 'Zona 14, Avenida Las Américas', icon: 'home-outline' },
+    { label: 'Trabajo', address: 'Zona 10, Edificio Pradera', icon: 'briefcase-outline' },
+    { label: 'Universidad', address: 'Zona 12, Ciudad Universitaria', icon: 'school-outline' },
   ];
 
   // Ride History
   const [rideHistory, setRideHistory] = useState([
-    { id: '1', date: '20 Jul 2026', route: 'Zona 14 ➔ Zona 10', price: '$8.50', payment: 'Visa **** 4242', service: 'Taxi Estándar', status: 'Completado' },
-    { id: '2', date: '18 Jul 2026', route: 'Zona 10 ➔ Zona 12', price: '$12.00', payment: 'Efectivo', service: 'Taxi Premium', status: 'Completado' },
-    { id: '3', date: '15 Jul 2026', route: 'Zona 12 ➔ Zona 15', price: '$5.00', payment: 'Visa **** 4242', service: 'Colectivo', status: 'Cancelado' },
+    { id: '1', date: '20 Jul 2026', route: 'Zona 14 -> Zona 10', price: '$8.50', payment: 'Visa **** 4242', service: 'Taxi Estándar', status: 'Completado' },
+    { id: '2', date: '18 Jul 2026', route: 'Zona 10 -> Zona 12', price: '$12.00', payment: 'Efectivo', service: 'Taxi Premium', status: 'Completado' },
+    { id: '3', date: '15 Jul 2026', route: 'Zona 12 -> Zona 15', price: '$5.00', payment: 'Visa **** 4242', service: 'Colectivo', status: 'Cancelado' },
   ]);
 
   const services = [
-    { id: 'standard', name: 'Taxi Estándar', price: '$8.50', time: '3 min', icon: '🚖', desc: 'Viaje clásico' },
-    { id: 'premium', name: 'Taxi Premium', price: '$12.00', time: '5 min', icon: '🚘', desc: 'Autos de lujo' },
-    { id: 'shared', name: 'Colectivo / Pool', price: '$5.00', time: '7 min', icon: '🚐', desc: 'Compartido' },
+    { id: 'standard', name: 'Taxi Estándar', price: '$8.50', time: '3 min', icon: 'car-outline', desc: 'Viaje clásico' },
+    { id: 'premium', name: 'Taxi Premium', price: '$12.00', time: '5 min', icon: 'car-sport-outline', desc: 'Autos de lujo' },
+    { id: 'shared', name: 'Colectivo / Pool', price: '$5.00', time: '7 min', icon: 'bus-outline', desc: 'Compartido' },
   ];
 
   useEffect(() => {
@@ -83,7 +84,7 @@ export default function ClienteDashboard() {
       {
         id: String(prev.length + 1),
         date: 'Hoy',
-        route: `${activeTrip?.pickup} ➔ ${activeTrip?.destination}`,
+        route: `${activeTrip?.pickup} -> ${activeTrip?.destination}`,
         price: activeTrip?.price || '$8.50',
         payment: paymentMethod === 'visa' ? 'Visa **** 4242' : 'Efectivo',
         service: selectedService === 'standard' ? 'Taxi Estándar' : selectedService === 'premium' ? 'Taxi Premium' : 'Colectivo',
@@ -114,76 +115,78 @@ export default function ClienteDashboard() {
   };
 
   return (
-    <SafeAreaView className={`flex-1 ${isDark ? 'bg-[#09090B]' : 'bg-[#F8FAFC]'}`} edges={['top', 'left', 'right']}>
+    <SafeAreaView className={`flex-1 ${isDark ? 'bg-[#0C0E17]' : 'bg-[#F8FAFC]'}`} edges={['top', 'left', 'right']}>
       
-      {/* Dynamic Curved Glassmorphism Header - Absolutely positioned to prevent jumping/layout bugs */}
+      {/* Fixed Stable Header */}
       <View 
-        className={`absolute left-0 right-0 px-6 py-6 flex-row justify-between items-center rounded-b-[40px] border-b-2 shadow-2xl z-50 transition-all duration-300 ${
-          isDark ? 'border-[#F5C000]/10 bg-[#09090B]' : 'border-slate-200/50 bg-white'
+        className={`px-6 py-4 flex-row justify-between items-center border-b shadow-sm z-10 ${
+          isDark ? 'border-slate-800 bg-[#0C0E17]' : 'border-slate-200 bg-white'
         }`}
-        style={{
-          top: 0,
-          transform: [{ translateY: headerVisible ? 0 : -140 }],
-          opacity: headerVisible ? 1 : 0,
-        }}
       >
-        <View className="flex-row items-center gap-4">
+        <View className="flex-row items-center gap-3.5">
           <Image
             source={{ uri: profile.avatar }}
-            className="w-14 h-14 rounded-[24px] border-2 border-taxi shadow-lg shadow-taxi/40"
+            className="w-11 h-11 rounded-full border-2 border-amber-400"
           />
           <View>
-            <Text className="text-[10px] font-black text-taxi tracking-[2px] uppercase">MEMBRESÍA VIP</Text>
-            <Text className={`text-lg font-black tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>{profile.name}</Text>
+            <Text className="text-[9px] font-black text-amber-500 tracking-wider uppercase">Membresía VIP</Text>
+            <Text className={`text-base font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>{profile.name}</Text>
           </View>
         </View>
 
         <Pressable 
           onPress={() => setTheme(isDark ? 'light' : 'dark')}
-          className={`px-4 py-2.5 rounded-2xl border-2 ${
-            isDark ? 'bg-[#1E293B] border-taxi/40' : 'bg-slate-100 border-slate-300'
+          className={`px-3 py-2 rounded-2xl flex-row items-center gap-1.5 ${
+            isDark ? 'bg-slate-800 border border-slate-700' : 'bg-slate-100 border border-slate-200'
           }`}
         >
-          <Text className={`text-[10px] font-black tracking-[1.5px] uppercase ${isDark ? 'text-taxi' : 'text-slate-800'}`}>
-            {isDark ? '☀️ LIVE' : '🌙 DARK'}
+          <Ionicons name={isDark ? 'sunny' : 'moon'} size={16} color={isDark ? '#FACC15' : '#475569'} />
+          <Text className={`text-xs font-bold ${isDark ? 'text-amber-400' : 'text-slate-700'}`}>
+            {isDark ? 'LIVE' : 'DARK'}
           </Text>
         </Pressable>
       </View>
 
-      {/* Main Scrollable Content - padding top ensures space for absolute header without layout shift */}
+      {/* Main Scrollable Content */}
       <ScrollView 
         className="flex-1 px-6" 
-        contentContainerStyle={{ paddingTop: headerVisible ? 110 : 20 }}
+        contentContainerStyle={{ paddingTop: 16, paddingBottom: 80 }}
         showsVerticalScrollIndicator={false}
-        onScroll={handleScroll}
-        scrollEventThrottle={16}
       >
         
         {/* ==================== TAB 1: VIAJAR (MAPA & SIMULADOR) ==================== */}
         {activeTab === 'viajar' && (
-          <View className="gap-6 pb-40">
+          <View className="gap-6 pb-4">
             {activeTrip && activeTrip.status !== 'completed' && activeTrip.status !== 'canceled' ? (
               <View className="gap-6">
                 
-                {/* Visual Route Map exactly like Image 2 */}
+                {/* Visual Route Map */}
                 <Card className={`overflow-hidden p-0 rounded-[32px] border shadow-2xl ${
-                  isDark ? 'bg-[#18181B] border-taxi/30' : 'bg-white border-slate-200'
+                  isDark ? 'bg-[#161F30] border-taxi/30' : 'bg-white border-slate-200'
                 }`}>
-                  <View className="h-60 bg-[#0F172A] justify-center items-center relative">
+                  <View className={`h-60 justify-center items-center relative ${isDark ? 'bg-[#0F172A]' : 'bg-slate-100 border-b border-slate-200'}`}>
                     <View className="absolute inset-0 p-6 justify-between">
-                      <View className="bg-taxi self-start px-3.5 py-1.5 rounded-xl shadow-lg">
+                      <View className="bg-amber-400 self-start px-3.5 py-1.5 rounded-xl shadow-lg">
                         <Text className="text-slate-950 font-black text-[9px] uppercase tracking-[1px]">MONITOR DE VIAJE</Text>
                       </View>
                       
-                      <View className="flex-row justify-between items-center gap-4 bg-slate-950/80 p-4 rounded-3xl border border-slate-850">
+                      <View className={`flex-row justify-between items-center gap-4 p-4 rounded-3xl border ${
+                        isDark ? 'bg-slate-950/80 border-slate-800' : 'bg-white border-slate-200 shadow-sm'
+                      }`}>
                         <View className="flex-1">
                           <Text className="text-[8px] font-black text-slate-500 uppercase">ORIGEN</Text>
-                          <Text className="text-xs font-black text-white mt-1">📍 {activeTrip.pickup}</Text>
+                          <View className="flex-row items-center gap-1 mt-1">
+                            <Ionicons name="location" size={14} color="#22C55E" />
+                            <Text className={`text-xs font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>{activeTrip.pickup}</Text>
+                          </View>
                         </View>
-                        <Text className="text-taxi text-xl font-bold">➔</Text>
+                        <Ionicons name="arrow-forward" size={16} color="#EAB308" />
                         <View className="flex-1 items-end">
                           <Text className="text-[8px] font-black text-slate-500 uppercase">DESTINO</Text>
-                          <Text className="text-xs font-black text-white mt-1">🏁 {activeTrip.destination}</Text>
+                          <View className="flex-row items-center gap-1 mt-1">
+                            <Ionicons name="flag" size={14} color="#EF4444" />
+                            <Text className={`text-xs font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>{activeTrip.destination}</Text>
+                          </View>
                         </View>
                       </View>
                     </View>
@@ -194,51 +197,56 @@ export default function ClienteDashboard() {
                       <Text className={`text-base font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>
                         Detalles de la Tarifa
                       </Text>
-                      <Text className="text-3xl font-black text-taxi">{activeTrip.price}</Text>
+                      <Text className="text-3xl font-black text-amber-500">{activeTrip.price}</Text>
                     </View>
 
-                    <View className="flex-row items-center gap-2 mb-6 bg-[#030712] p-4 rounded-2xl border border-slate-850">
-                      <Text className="text-xs text-slate-400">Método de Pago:</Text>
-                      <Text className="text-xs font-black text-taxi">
-                        {paymentMethod === 'visa' ? '💳 Visa **** 4242' : '💵 Efectivo'}
-                      </Text>
+                    <View className={`flex-row items-center gap-2 mb-6 p-4 rounded-2xl border ${
+                      isDark ? 'bg-[#030712] border-slate-800' : 'bg-slate-50 border-slate-200'
+                    }`}>
+                      <Text className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>Método de Pago:</Text>
+                      <View className="flex-row items-center gap-1">
+                        <Ionicons name={paymentMethod === 'visa' ? 'card' : 'cash'} size={16} color="#EAB308" />
+                        <Text className="text-xs font-black text-amber-500">
+                          {paymentMethod === 'visa' ? 'Visa **** 4242' : 'Efectivo'}
+                        </Text>
+                      </View>
                     </View>
 
-                    {/* Timeline status indicator like Image 2 */}
-                    <View className="gap-6 mb-6 border-l-2 border-taxi/40 ml-3 pl-5 relative">
+                    {/* Timeline status indicator */}
+                    <View className="gap-6 mb-6 border-l-2 border-amber-500/40 ml-3 pl-5 relative">
                       <View className="relative">
-                        <View className="absolute -left-[28px] top-1 w-4 h-4 rounded-full bg-taxi border-4 border-[#0B0F19]" />
+                        <View className="absolute -left-[28px] top-1 w-4 h-4 rounded-full bg-amber-400 border-4 border-slate-900" />
                         <Text className={`text-xs font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>Solicitud iniciada</Text>
-                        <Text className="text-[10px] text-slate-450 mt-0.5">Esperando confirmación de unidades...</Text>
+                        <Text className="text-[10px] text-slate-500 mt-0.5">Esperando confirmación de unidades...</Text>
                       </View>
 
                       <View className="relative">
-                        <View className={`absolute -left-[28px] top-1 w-4 h-4 rounded-full border-4 border-[#0B0F19] ${
-                          activeTrip.status !== 'searching' ? 'bg-taxi' : 'bg-slate-700'
+                        <View className={`absolute -left-[28px] top-1 w-4 h-4 rounded-full border-4 border-slate-900 ${
+                          activeTrip.status !== 'searching' ? 'bg-amber-400' : 'bg-slate-700'
                         }`} />
                         <Text className={`text-xs font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>
                           {activeTrip.status === 'searching' ? 'Asignando Chofer VIP...' : 'Conductor en camino'}
                         </Text>
                         {activeTrip.driverName && (
-                          <Text className="text-[10px] text-taxi font-bold mt-0.5">{activeTrip.driverName} • {activeTrip.vehiclePlate}</Text>
+                          <Text className="text-[10px] text-amber-500 font-bold mt-0.5">{activeTrip.driverName} • {activeTrip.vehiclePlate}</Text>
                         )}
                       </View>
 
                       <View className="relative">
-                        <View className={`absolute -left-[28px] top-1 w-4 h-4 rounded-full border-4 border-[#0B0F19] ${
-                          activeTrip.status === 'in_transit' ? 'bg-taxi' : 'bg-slate-700'
+                        <View className={`absolute -left-[28px] top-1 w-4 h-4 rounded-full border-4 border-slate-900 ${
+                          activeTrip.status === 'in_transit' ? 'bg-amber-400' : 'bg-slate-700'
                         }`} />
                         <Text className={`text-xs font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>Viaje en Curso</Text>
-                        <Text className="text-[10px] text-slate-450 mt-0.5">Conducción monitoreada por satélite</Text>
+                        <Text className="text-[10px] text-slate-500 mt-0.5">Conducción monitoreada por satélite</Text>
                       </View>
                     </View>
 
                     <View className="gap-3">
                       <Button
-                        title="⚠️ Reportar Incidencia"
+                        title="Reportar Incidencia"
                         variant="secondary"
                         onPress={() => setReportModalVisible(true)}
-                        className="py-4 rounded-2xl bg-slate-800 text-white border border-slate-700"
+                        className={`py-4 rounded-2xl border ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-100 border-slate-200 text-slate-900'}`}
                       />
                       <Button
                         title="TERMINAR VIAJE"
@@ -262,11 +270,11 @@ export default function ClienteDashboard() {
               // Booking View
               <View className="gap-8">
                 
-                {/* Gold Card matching Image 1 */}
+                {/* Gold Card */}
                 <Card className={`shadow-2xl rounded-[36px] border-2 p-6 ${
-                  isDark ? 'bg-[#F5C000] border-[#F5C000] shadow-black/80' : 'bg-[#F5C000] border-[#F5C000]'
+                  isDark ? 'bg-[#F5C000] border-[#F5C000] shadow-black/80' : 'bg-amber-400 border-amber-400'
                 }`}>
-                  <Text className={`text-xl font-black mb-6 tracking-tight ${isDark ? 'text-slate-950' : 'text-slate-950'}`}>
+                  <Text className="text-xl font-black mb-6 tracking-tight text-slate-950">
                     ¿Cuál es tu destino hoy?
                   </Text>
                   
@@ -279,7 +287,7 @@ export default function ClienteDashboard() {
                         placeholder="Ingresa origen"
                         placeholderTextColor="#475569"
                         className={`border rounded-2xl px-5 py-4 text-sm font-bold shadow-sm ${
-                          isDark ? 'bg-[#09090B] border-[#09090B] text-white focus:border-black' : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-black'
+                          isDark ? 'bg-[#0C0E17] border-[#0C0E17] text-white' : 'bg-white border-slate-200 text-slate-900'
                         }`}
                       />
                     </View>
@@ -291,26 +299,32 @@ export default function ClienteDashboard() {
                         placeholder="Ingresa destino"
                         placeholderTextColor="#475569"
                         className={`border rounded-2xl px-5 py-4 text-sm font-bold shadow-sm ${
-                          isDark ? 'bg-[#09090B] border-[#09090B] text-white focus:border-black' : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-black'
+                          isDark ? 'bg-[#0C0E17] border-[#0C0E17] text-white' : 'bg-white border-slate-200 text-slate-900'
                         }`}
                       />
                     </View>
                   </View>
                 </Card>
 
-                {/* White Card matching Image 1 */}
-                <Card className={`shadow-2xl rounded-[36px] border-2 p-6 bg-white border-white shadow-black/40`}>
-                  <Text className="text-xs font-black text-slate-500 uppercase tracking-wider mb-3">
-                    📍 Direcciones Guardadas (VIP)
-                  </Text>
+                {/* Saved Addresses Card */}
+                <Card className={`shadow-xl rounded-[36px] border-2 p-6 ${isDark ? 'bg-[#161F30] border-slate-800' : 'bg-white border-slate-200'}`}>
+                  <View className="flex-row items-center gap-2 mb-3">
+                    <Ionicons name="bookmark" size={16} color="#EAB308" />
+                    <Text className={`text-xs font-black uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                      Direcciones Guardadas (VIP)
+                    </Text>
+                  </View>
                   <ScrollView horizontal showsHorizontalScrollIndicator={false} className="flex-row gap-3 py-1">
                     {savedAddresses.map((addr, idx) => (
                       <Pressable
                         key={idx}
-                        onPress={() => setDestination(addr.label.split(' ')[1] === 'Casa' ? 'Zona 14' : addr.label.split(' ')[1] === 'Trabajo' ? 'Zona 10' : 'Zona 12')}
-                        className={`px-5 py-3 rounded-2xl border-2 mr-3 bg-slate-100 border-slate-200`}
+                        onPress={() => setDestination(addr.label === 'Casa' ? 'Zona 14' : addr.label === 'Trabajo' ? 'Zona 10' : 'Zona 12')}
+                        className={`px-4 py-3 rounded-2xl border mr-3 flex-row items-center gap-2 ${
+                          isDark ? 'bg-slate-900 border-slate-800' : 'bg-slate-100 border-slate-200'
+                        }`}
                       >
-                        <Text className="text-xs font-black text-slate-900">
+                        <Ionicons name={addr.icon as any} size={16} color="#EAB308" />
+                        <Text className={`text-xs font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>
                           {addr.label}
                         </Text>
                       </Pressable>
@@ -320,19 +334,22 @@ export default function ClienteDashboard() {
 
                 {/* Payment Method Selector */}
                 <View className="gap-3">
-                  <Text className={`text-xs font-black uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-                    💳 Métodos de Pago
-                  </Text>
+                  <View className="flex-row items-center gap-2">
+                    <Ionicons name="card-outline" size={16} color="#EAB308" />
+                    <Text className={`text-xs font-black uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                      Métodos de Pago
+                    </Text>
+                  </View>
                   <View className="flex-row gap-4">
                     <Pressable
                       onPress={() => setPaymentMethod('visa')}
                       className={`flex-1 p-4 rounded-3xl border-2 flex-row items-center justify-center gap-2 ${
                         paymentMethod === 'visa' 
-                          ? 'bg-taxi/15 border-taxi' 
-                          : isDark ? 'bg-[#18181B] border-slate-800' : 'bg-white border-slate-200'
+                          ? 'bg-amber-500/15 border-amber-500' 
+                          : isDark ? 'bg-[#161F30] border-slate-800' : 'bg-white border-slate-200'
                       }`}
                     >
-                      <Text className="text-lg">💳</Text>
+                      <Ionicons name="card" size={20} color={paymentMethod === 'visa' ? '#EAB308' : '#3B82F6'} />
                       <Text className={`text-xs font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>Visa **** 4242</Text>
                     </Pressable>
 
@@ -340,11 +357,11 @@ export default function ClienteDashboard() {
                       onPress={() => setPaymentMethod('efectivo')}
                       className={`flex-1 p-4 rounded-3xl border-2 flex-row items-center justify-center gap-2 ${
                         paymentMethod === 'efectivo' 
-                          ? 'bg-taxi/15 border-taxi' 
-                          : isDark ? 'bg-[#18181B] border-slate-800' : 'bg-white border-slate-200'
+                          ? 'bg-amber-500/15 border-amber-500' 
+                          : isDark ? 'bg-[#161F30] border-slate-800' : 'bg-white border-slate-200'
                       }`}
                     >
-                      <Text className="text-lg">💵</Text>
+                      <Ionicons name="cash" size={20} color={paymentMethod === 'efectivo' ? '#EAB308' : '#22C55E'} />
                       <Text className={`text-xs font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>Efectivo</Text>
                     </Pressable>
                   </View>
@@ -352,9 +369,12 @@ export default function ClienteDashboard() {
 
                 {/* Service Pickers */}
                 <View className="gap-3">
-                  <Text className={`text-xs font-black uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-                    🚗 Servicios Disponibles
-                  </Text>
+                  <View className="flex-row items-center gap-2">
+                    <Ionicons name="car-outline" size={16} color="#EAB308" />
+                    <Text className={`text-xs font-black uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                      Servicios Disponibles
+                    </Text>
+                  </View>
                   <ScrollView horizontal showsHorizontalScrollIndicator={false} className="flex-row py-2">
                     {services.map((service) => (
                       <Pressable
@@ -362,17 +382,23 @@ export default function ClienteDashboard() {
                         onPress={() => setSelectedService(service.id as any)}
                         className={`p-5 rounded-[28px] border-2 mr-4 w-44 justify-between ${
                           selectedService === service.id
-                            ? 'bg-taxi/15 border-taxi shadow-lg'
-                            : isDark ? 'bg-[#18181B] border-slate-800' : 'bg-white border-slate-200 shadow-sm'
+                            ? 'bg-amber-500/15 border-amber-500 shadow-lg'
+                            : isDark ? 'bg-[#161F30] border-slate-800' : 'bg-white border-slate-200 shadow-sm'
                         }`}
                       >
-                        <Text className="text-4xl mb-4">{service.icon}</Text>
+                        <View className="mb-3">
+                          <Ionicons 
+                            name={service.icon as any} 
+                            size={32} 
+                            color={selectedService === service.id ? '#EAB308' : isDark ? '#E2E8F0' : '#0F172A'} 
+                          />
+                        </View>
                         <View>
                           <Text className={`font-black text-sm ${isDark ? 'text-white' : 'text-slate-900'}`}>{service.name}</Text>
                           <Text className="text-[10px] text-slate-500 mt-0.5">{service.desc}</Text>
                           <View className="flex-row justify-between items-center mt-4">
                             <Text className={`font-black text-base ${isDark ? 'text-white' : 'text-slate-900'}`}>{service.price}</Text>
-                            <Text className="text-[9px] font-bold text-taxi">{service.time}</Text>
+                            <Text className="text-[9px] font-bold text-amber-500">{service.time}</Text>
                           </View>
                         </View>
                       </Pressable>
@@ -384,7 +410,7 @@ export default function ClienteDashboard() {
                   <Button
                     title="INICIAR VIAJE SIMULADO"
                     onPress={handleSimulate}
-                    className="w-full bg-taxi rounded-3xl py-5 shadow-2xl shadow-taxi/35"
+                    className="w-full bg-amber-500 rounded-3xl py-5 shadow-2xl shadow-amber-500/35"
                     textClassName="text-slate-950 font-black text-sm uppercase tracking-widest"
                   />
                 </View>
@@ -395,25 +421,27 @@ export default function ClienteDashboard() {
 
         {/* ==================== TAB 2: HISTORIAL DE VIAJES (FILTERS) ==================== */}
         {activeTab === 'historial' && (
-          <View className="gap-4 pb-40">
+          <View className="gap-4 pb-4">
             <Text className={`text-2xl font-black mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
               Historial de Viajes
             </Text>
 
-            <View className="flex-row bg-slate-100 dark:bg-[#18181B] p-2 rounded-2xl mb-4 border-2 border-slate-200 dark:border-slate-800">
+            <View className={`flex-row p-1.5 rounded-2xl mb-4 border-2 ${
+              isDark ? 'bg-[#18181B] border-slate-800' : 'bg-slate-100 border-slate-200'
+            }`}>
               <Pressable
                 onPress={() => setHistoryFilter('en_curso')}
-                className={`flex-1 py-3 rounded-xl items-center ${historyFilter === 'en_curso' ? 'bg-taxi' : ''}`}
+                className={`flex-1 py-3 rounded-xl items-center ${historyFilter === 'en_curso' ? 'bg-amber-400' : ''}`}
               >
-                <Text className={`text-xs font-black ${historyFilter === 'en_curso' ? 'text-slate-950' : 'text-slate-550'}`}>
+                <Text className={`text-xs font-black ${historyFilter === 'en_curso' ? 'text-slate-950' : isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                   EN CURSO
                 </Text>
               </Pressable>
               <Pressable
                 onPress={() => setHistoryFilter('finalizados')}
-                className={`flex-1 py-3 rounded-xl items-center ${historyFilter === 'finalizados' ? 'bg-taxi' : ''}`}
+                className={`flex-1 py-3 rounded-xl items-center ${historyFilter === 'finalizados' ? 'bg-amber-400' : ''}`}
               >
-                <Text className={`text-xs font-black ${historyFilter === 'finalizados' ? 'text-slate-950' : 'text-slate-550'}`}>
+                <Text className={`text-xs font-black ${historyFilter === 'finalizados' ? 'text-slate-950' : isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                   FINALIZADOS
                 </Text>
               </Pressable>
@@ -422,15 +450,15 @@ export default function ClienteDashboard() {
             {historyFilter === 'en_curso' ? (
               <View className="gap-4">
                 {activeTrip && activeTrip.status !== 'completed' && activeTrip.status !== 'canceled' ? (
-                  <Card className={`shadow-2xl border-2 ${isDark ? 'bg-[#18181B] border-taxi/30' : 'bg-white border-slate-200'}`}>
+                  <Card className={`shadow-2xl border-2 ${isDark ? 'bg-[#161F30] border-amber-500/30' : 'bg-white border-slate-200'}`}>
                     <View className="flex-row justify-between items-center mb-3">
                       <View>
                         <Text className={`font-black text-base ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                          {activeTrip.pickup} ➔ {activeTrip.destination}
+                          {activeTrip.pickup} -> {activeTrip.destination}
                         </Text>
-                        <Text className="text-xs text-taxi mt-1 font-bold">Estado: {activeTrip.status.toUpperCase()}</Text>
+                        <Text className="text-xs text-amber-500 mt-1 font-bold">Estado: {activeTrip.status.toUpperCase()}</Text>
                       </View>
-                      <Text className="text-xl font-black text-taxi">{activeTrip.price}</Text>
+                      <Text className="text-xl font-black text-amber-500">{activeTrip.price}</Text>
                     </View>
                     
                     <View className="flex-row gap-3 mt-4">
@@ -438,8 +466,8 @@ export default function ClienteDashboard() {
                         title="Ver en el Mapa"
                         variant="secondary"
                         onPress={() => setActiveTab('viajar')}
-                        className="flex-grow py-3 rounded-xl bg-slate-800"
-                        textClassName="text-xs font-bold"
+                        className={`flex-grow py-3 rounded-xl ${isDark ? 'bg-slate-800' : 'bg-slate-100'}`}
+                        textClassName={`text-xs font-bold ${isDark ? 'text-white' : 'text-slate-800'}`}
                       />
                       <Button
                         title="Cancelar Viaje"
@@ -451,7 +479,7 @@ export default function ClienteDashboard() {
                     </View>
                   </Card>
                 ) : (
-                  <Text className={`text-sm text-center py-8 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
+                  <Text className={`text-sm text-center py-8 ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
                     No tienes ningún viaje en curso actualmente.
                   </Text>
                 )}
@@ -459,12 +487,12 @@ export default function ClienteDashboard() {
             ) : (
               <View className="gap-4">
                 {rideHistory.map((history) => (
-                  <Card key={history.id} className={`shadow-md border ${isDark ? 'bg-[#18181B] border-slate-800' : 'bg-white border-slate-200'}`}>
+                  <Card key={history.id} className={`shadow-md border ${isDark ? 'bg-[#161F30] border-slate-800' : 'bg-white border-slate-200'}`}>
                     <View className="flex-row justify-between items-center mb-3">
                       <Text className={`font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>{history.route}</Text>
-                      <Text className="text-taxi font-black">{history.price}</Text>
+                      <Text className="text-amber-500 font-black">{history.price}</Text>
                     </View>
-                    <View className="flex-row justify-between items-center text-xs text-slate-450">
+                    <View className="flex-row justify-between items-center text-xs">
                       <Text className="text-xs text-slate-400">{history.date} • {history.service}</Text>
                       <View className="flex-row items-center gap-2">
                         <Text className="text-xs text-slate-400">{history.payment}</Text>
@@ -486,7 +514,7 @@ export default function ClienteDashboard() {
 
         {/* ==================== TAB 3: CONFIGURACIONES (COMPLETE PROFILE) ==================== */}
         {activeTab === 'configuracion' && (
-          <View className="gap-6 pb-40">
+          <View className="gap-6 pb-4">
             <View className="flex-row justify-between items-center">
               <Text className={`text-2xl font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>
                 Ajustes
@@ -495,19 +523,19 @@ export default function ClienteDashboard() {
               <Pressable 
                 onPress={() => setAlertsModalVisible(true)}
                 className={`p-3 rounded-full relative border-2 ${
-                  isDark ? 'bg-[#18181B] border-slate-850' : 'bg-white border-slate-200'
+                  isDark ? 'bg-[#161F30] border-slate-800' : 'bg-white border-slate-200'
                 }`}
               >
-                <Text className="text-lg">🔔</Text>
-                <View className="absolute top-1.5 right-1.5 w-4 h-4 bg-taxi rounded-full items-center justify-center shadow-md">
+                <Ionicons name="notifications" size={20} color={isDark ? '#FFF' : '#0F172A'} />
+                <View className="absolute top-1.5 right-1.5 w-4 h-4 bg-amber-400 rounded-full items-center justify-center shadow-md">
                   <Text className="text-[9px] font-black text-slate-950">2</Text>
                 </View>
               </Pressable>
             </View>
 
-            <Card className={`shadow-2xl rounded-[36px] border-2 ${isDark ? 'bg-[#18181B] border-slate-800' : 'bg-white border-slate-200'}`}>
+            <Card className={`shadow-2xl rounded-[36px] border-2 ${isDark ? 'bg-[#161F30] border-slate-800' : 'bg-white border-slate-200'}`}>
               <View className="items-center mb-6">
-                <Image source={{ uri: profile.avatar }} className="w-24 h-24 rounded-[32px] mb-3 border-2 border-taxi shadow-lg" />
+                <Image source={{ uri: profile.avatar }} className="w-24 h-24 rounded-[32px] mb-3 border-2 border-amber-400 shadow-lg" />
                 <Text className={`font-black text-lg ${isDark ? 'text-white' : 'text-slate-900'}`}>{profile.name}</Text>
                 <Text className="text-xs text-slate-500">{profile.email}</Text>
               </View>
@@ -549,8 +577,11 @@ export default function ClienteDashboard() {
                   />
                 </View>
 
-                <View className="border-t border-slate-250 dark:border-slate-800/60 my-2 pt-4">
-                  <Text className="text-xs font-black text-taxi uppercase tracking-widest mb-3">🚨 Contacto de Emergencia</Text>
+                <View className="border-t border-slate-200 dark:border-slate-800/60 my-2 pt-4">
+                  <View className="flex-row items-center gap-2 mb-3">
+                    <Ionicons name="warning-outline" size={16} color="#EAB308" />
+                    <Text className="text-xs font-black text-amber-500 uppercase tracking-widest">Contacto de Emergencia</Text>
+                  </View>
                   <View className="gap-3">
                     <View>
                       <Text className="text-[10px] font-black text-slate-400 uppercase mb-1">Nombre</Text>
@@ -580,19 +611,20 @@ export default function ClienteDashboard() {
               <Button
                 title="GUARDAR CONFIGURACIÓN"
                 onPress={handleSaveProfile}
-                className="w-full bg-taxi py-4 rounded-2xl shadow-xl shadow-taxi/20"
+                className="w-full bg-amber-500 py-4 rounded-2xl shadow-xl shadow-amber-500/20"
                 textClassName="text-slate-950 font-bold"
               />
             </Card>
 
-            <View className="mb-12">
-              <Button
-                title="CERRAR SESIÓN"
-                variant="secondary"
-                onPress={() => router.replace('/')}
-                className="mt-4 py-4 rounded-2xl bg-slate-900 border border-slate-850 text-white"
-              />
-            </View>
+            <Button
+              title="CERRAR SESIÓN"
+              variant="secondary"
+              onPress={() => router.replace('/')}
+              className={`py-4 rounded-2xl border ${
+                isDark ? 'bg-slate-900 border-slate-800 text-white' : 'bg-slate-200 border-slate-300 text-slate-900'
+              }`}
+              textClassName={isDark ? 'text-white' : 'text-slate-900'}
+            />
           </View>
         )}
 
@@ -606,7 +638,7 @@ export default function ClienteDashboard() {
         onRequestClose={() => setAlertsModalVisible(false)}
       >
         <View className="flex-1 justify-center items-center bg-black/75 px-6">
-          <Card className={`w-full max-w-sm p-6 border-2 ${isDark ? 'bg-[#18181B] border-slate-800' : 'bg-white border-slate-200'}`}>
+          <Card className={`w-full max-w-sm p-6 border-2 ${isDark ? 'bg-[#161F30] border-slate-800' : 'bg-white border-slate-200'}`}>
             <View className="flex-row justify-between items-center mb-4">
               <Text className={`text-lg font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>Alertas de Actividad</Text>
               <Pressable onPress={() => setAlertsModalVisible(false)}>
@@ -617,8 +649,8 @@ export default function ClienteDashboard() {
             <ScrollView className="max-h-72">
               <View className="gap-3">
                 {[
-                  { title: '📦 Viaje en camino', desc: 'El conductor se aproxima a tu ruta.', time: 'Hace 3h', icon: '🚕' },
-                  { title: '✅ Pago Procesado', desc: 'Se ha cargado con éxito $8.50 a tu Visa.', time: 'Ayer', icon: '💳' },
+                  { title: 'Viaje en camino', desc: 'El conductor se aproxima a tu ruta.', time: 'Hace 3h', icon: 'car-outline' },
+                  { title: 'Pago Procesado', desc: 'Se ha cargado con éxito $8.50 a tu Visa.', time: 'Ayer', icon: 'card-outline' },
                 ].map((noti, idx) => (
                   <View key={idx} className="border-b border-slate-100 dark:border-slate-800/40 pb-3">
                     <View className="flex-row items-center justify-between mb-1">
@@ -642,7 +674,7 @@ export default function ClienteDashboard() {
         onRequestClose={() => setReportModalVisible(false)}
       >
         <View className="flex-1 justify-center items-center bg-black/75 px-6">
-          <Card className={`w-full max-w-sm p-6 border-2 ${isDark ? 'bg-[#18181B] border-slate-800' : 'bg-white border-slate-200'}`}>
+          <Card className={`w-full max-w-sm p-6 border-2 ${isDark ? 'bg-[#161F30] border-slate-800' : 'bg-white border-slate-200'}`}>
             <View className="flex-row justify-between items-center mb-4">
               <Text className={`text-lg font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>Reportar Incidencia</Text>
               <Pressable onPress={() => setReportModalVisible(false)}>
@@ -659,7 +691,7 @@ export default function ClienteDashboard() {
                 multiline
                 numberOfLines={4}
                 className={`border rounded-xl px-4 py-3 text-sm h-28 ${
-                  isDark ? 'bg-[#09090B] border-slate-800 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'
+                  isDark ? 'bg-[#0C0E17] border-slate-800 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'
                 }`}
               />
               <Button
@@ -681,12 +713,14 @@ export default function ClienteDashboard() {
         onRequestClose={() => setRatingModalVisible(false)}
       >
         <View className="flex-1 justify-center items-center bg-black/75 px-6">
-          <Card className={`w-full max-w-sm p-6 items-center border-2 ${isDark ? 'bg-[#18181B] border-slate-800' : 'bg-white border-slate-200'}`}>
-            <Text className="text-4xl mb-2">🎉</Text>
+          <Card className={`w-full max-w-sm p-6 items-center border-2 ${isDark ? 'bg-[#161F30] border-slate-800' : 'bg-white border-slate-200'}`}>
+            <View className="w-14 h-14 rounded-full bg-green-500/20 items-center justify-center mb-3">
+              <Ionicons name="checkmark-circle" size={40} color="#22C55E" />
+            </View>
             <Text className={`text-xl font-black mb-1 ${isDark ? 'text-white' : 'text-slate-900'}`}>
               ¡Viaje Exitoso!
             </Text>
-            <Text className={`text-sm text-center mb-6 ${isDark ? 'text-slate-450' : 'text-slate-500'}`}>
+            <Text className={`text-sm text-center mb-6 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
               Has llegado a tu destino. ¿Cómo calificarías al conductor?
             </Text>
 
@@ -694,9 +728,11 @@ export default function ClienteDashboard() {
             <View className="flex-row gap-2 mb-8">
               {[1, 2, 3, 4, 5].map((star) => (
                 <Pressable key={star} onPress={() => setStars(star)}>
-                  <Text className={`text-3xl ${star <= stars ? 'text-taxi' : 'text-slate-400'}`}>
-                    ★
-                  </Text>
+                  <Ionicons 
+                    name={star <= stars ? 'star' : 'star-outline'} 
+                    size={28} 
+                    color={star <= stars ? '#EAB308' : '#94A3B8'} 
+                  />
                 </Pressable>
               ))}
             </View>
@@ -713,31 +749,66 @@ export default function ClienteDashboard() {
 
       {/* ==================== FLOATING BOTTOM NAVIGATION BAR ==================== */}
       <View 
-        className={`absolute left-6 right-6 border-2 rounded-[32px] shadow-2xl flex-row justify-around py-4.5 items-center ${
-          isDark ? 'bg-[#09090B]/95 border-taxi/35 shadow-black/80' : 'bg-white/95 border-slate-250 shadow-slate-350'
+        className={`absolute left-5 right-5 rounded-full border flex-row justify-around py-2 px-2 items-center shadow-xl ${
+          isDark 
+            ? 'bg-[#12141C]/95 border-slate-800/80 shadow-black/80' 
+            : 'bg-white/95 border-slate-200/80 shadow-slate-300/40'
         }`}
         style={{
           bottom: Math.max(insets.bottom, 16),
-          elevation: 12,
+          elevation: 10,
         }}
       >
-        <Pressable onPress={() => setActiveTab('viajar')} className="items-center flex-1">
-          <Text className="text-2xl">🗺️</Text>
-          <Text className={`text-[10px] font-black mt-1 ${activeTab === 'viajar' ? 'text-taxi' : 'text-slate-400'}`}>
+        <Pressable 
+          onPress={() => setActiveTab('viajar')} 
+          className={`items-center flex-1 py-2 px-2 rounded-full flex-row justify-center gap-1.5 ${
+            activeTab === 'viajar' 
+              ? isDark ? 'bg-amber-400/15' : 'bg-amber-500/10' 
+              : 'bg-transparent'
+          }`}
+        >
+          <Ionicons 
+            name={activeTab === 'viajar' ? 'navigate' : 'navigate-outline'} 
+            size={19} 
+            color={activeTab === 'viajar' ? '#EAB308' : isDark ? '#94A3B8' : '#64748B'} 
+          />
+          <Text className={`text-xs font-bold ${activeTab === 'viajar' ? 'text-amber-500' : isDark ? 'text-slate-400' : 'text-slate-500'}`}>
             Viajar
           </Text>
         </Pressable>
 
-        <Pressable onPress={() => setActiveTab('historial')} className="items-center flex-1">
-          <Text className="text-2xl">📜</Text>
-          <Text className={`text-[10px] font-black mt-1 ${activeTab === 'historial' ? 'text-taxi' : 'text-slate-400'}`}>
+        <Pressable 
+          onPress={() => setActiveTab('historial')} 
+          className={`items-center flex-1 py-2 px-2 rounded-full flex-row justify-center gap-1.5 ${
+            activeTab === 'historial' 
+              ? isDark ? 'bg-amber-400/15' : 'bg-amber-500/10' 
+              : 'bg-transparent'
+          }`}
+        >
+          <Ionicons 
+            name={activeTab === 'historial' ? 'time' : 'time-outline'} 
+            size={19} 
+            color={activeTab === 'historial' ? '#EAB308' : isDark ? '#94A3B8' : '#64748B'} 
+          />
+          <Text className={`text-xs font-bold ${activeTab === 'historial' ? 'text-amber-500' : isDark ? 'text-slate-400' : 'text-slate-500'}`}>
             Historial
           </Text>
         </Pressable>
 
-        <Pressable onPress={() => setActiveTab('configuracion')} className="items-center flex-1">
-          <Text className="text-2xl">⚙️</Text>
-          <Text className={`text-[10px] font-black mt-1 ${activeTab === 'configuracion' ? 'text-taxi' : 'text-slate-400'}`}>
+        <Pressable 
+          onPress={() => setActiveTab('configuracion')} 
+          className={`items-center flex-1 py-2 px-2 rounded-full flex-row justify-center gap-1.5 ${
+            activeTab === 'configuracion' 
+              ? isDark ? 'bg-amber-400/15' : 'bg-amber-500/10' 
+              : 'bg-transparent'
+          }`}
+        >
+          <Ionicons 
+            name={activeTab === 'configuracion' ? 'settings' : 'settings-outline'} 
+            size={19} 
+            color={activeTab === 'configuracion' ? '#EAB308' : isDark ? '#94A3B8' : '#64748B'} 
+          />
+          <Text className={`text-xs font-bold ${activeTab === 'configuracion' ? 'text-amber-500' : isDark ? 'text-slate-400' : 'text-slate-500'}`}>
             Ajustes
           </Text>
         </Pressable>
