@@ -1,0 +1,33 @@
+PRD - Sistema Integral de Gestión para Flotilla de Taxis
+1. Objetivo
+Desarrollar una plataforma web y móvil para administrar una flotilla de taxis con tres
+aplicaciones: Administrador, Conductores y Clientes.
+Tecnologías
+Expo, React Native, React Native Web, Expo Router, JavaScript, NativeWind, Tailwind CSS,
+Firebase, Firestore, Firebase Auth, Cloud Functions, Node.js, Express, Socket.io, Google Maps
+APIs, React Query, Zod, React Hook Form, Reanimated.
+Módulos Administrativos
+Dashboard, Conductores, Vehículos, Viajes, Clientes, Finanzas, Combustible, Mantenimiento,
+Documentos, Empleados, GPS, Alertas, Incidencias, Promociones, Comunicación, Agenda,
+Estadísticas y Configuración.
+Administrador
+Gestión de usuarios, roles, permisos, asignaciones, control de accesos, configuración
+general, historial administrativo, respaldos y centro de alertas.
+Empleados
+Gestión del personal, documentos, asignaciones, historial, evaluaciones y bolsa de empleo.
+Finanzas
+Ingresos, gastos, caja, cuentas por cobrar y pagar, reportes y rentabilidad.
+Aplicación Conductores
+Dashboard, viajes, mapa, navegación, historial, ingresos, combustible, mantenimiento,
+documentos, chat y disponibilidad.
+Aplicación Cliente
+Inicio con mapa, solicitud de viaje, selección de servicio, búsqueda de conductor, conductor
+asignado, viaje en curso, finalización, calificación, historial, favoritos, notificaciones, perfil,
+pagos, ayuda y seguridad.
+UX/UI
+Diseño simple inspirado en la facilidad de uso de las aplicaciones modernas de transporte.
+Responsive, modo claro/oscuro, navegación de máximo tres niveles y componentes
+reutilizables.
+
+-- 1 of 1 --
+
